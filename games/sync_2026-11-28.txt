@@ -8,4 +8,4 @@ G|Ottawa Valley Silver Seven Black|A|12:00|Almonte DCC
 L|10,10,12
 X|33
 A|Home Cam|https://youtu.be/slZvctpLLrY|422.0
-A|Away Cam|https://youtu.be/698NTvOrJT8|0.0
+A|Away Cam|https://youtu.be/698NTvOrJT8|495.9
