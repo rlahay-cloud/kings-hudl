@@ -131,6 +131,8 @@ def parse_sync(text):
                 periods[int(a[1])] = float(a[2])
             elif a[0] == "G" and len(a) >= 2:
                 opp = a[1].strip()
+            elif a[0] == "A" and len(a) >= 4 and a[1].strip().startswith("~"):
+                pass  # the name of the main video, not a camera angle
             elif a[0] == "A" and len(a) >= 4:
                 angles.append({"name": a[1].strip(), "url": a[2].strip(), "off": float(a[3])})
         except ValueError:
