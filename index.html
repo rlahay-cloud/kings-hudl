@@ -1474,7 +1474,8 @@ body:has(#teDraw) .vpxrow { display: none; }
   // ---------- Game setup: period starts and extra camera angles ----------
   // Every saved time stays in main-video seconds. This sheet only translates: period starts, and how far each extra camera is from the main video.
   var SYK = "kh-sync-v1", camSel = {}, lastPlayed = null;
-  function emptySync() { return {p: {}, e: {}, L: [10, 10, 12], a: [], x: null}; }
+  function emptySync() { return {p: {}, e: {}, L: [10, 10, 12], a: [], x: null, m: ""}; }
+  function mainName(date) { var sy = date ? syncOf(date) : null; return sy && sy.m ? sy.m : "Main"; }
   function parseSync(text) {
     var o = emptySync();
     String(text || "").split(/\r?\n/).forEach(function (l) {
@@ -1483,6 +1484,7 @@ body:has(#teDraw) .vpxrow { display: none; }
       else if (k === "L") { var v = (a[1] || "").split(",").map(Number).filter(function (x) { return x > 0 && x < 100; }); if (v.length) o.L = v; }
       else if (k === "G" && a[1]) o.g = {opp: a[1], home: a[2] !== "A", time: (a[3] || "").trim(), arena: (a[4] || "").trim()};
       else if (k === "X") o.x = (a[1] || "").split(",").map(Number).filter(function (n) { return n >= 0 && n < 1000 && !isNaN(n) && (a[1] || "") !== ""; });
+      else if (k === "M" && a[1]) o.m = a[1].replace(/[|\r\n]+/g, " ").trim().slice(0, 30);
       else if (k === "A" && a[1] && ytId(a[2]) && !isNaN(parseFloat(a[3]))) o.a.push({name: a[1], url: a[2], off: parseFloat(a[3])});
     });
     return o;
@@ -1493,6 +1495,7 @@ body:has(#teDraw) .vpxrow { display: none; }
     if (o.g && o.g.opp) out.push("G|" + String(o.g.opp).replace(/[|\r\n]+/g, " ").slice(0, 40) + "|" + (o.g.home === false ? "A" : "H") + "|" + (o.g.time || "") + "|" + String(o.g.arena || "").replace(/[|\r\n]+/g, " ").slice(0, 40));
     if (o.L && o.L.length) out.push("L|" + o.L.join(","));
     if (Array.isArray(o.x)) out.push("X|" + o.x.join(","));
+    if (o.m) out.push("M|" + String(o.m).replace(/[|\r\n]+/g, " ").slice(0, 30));
     o.a.forEach(function (x) { out.push("A|" + String(x.name).replace(/[|\r\n]+/g, " ").slice(0, 30) + "|" + x.url + "|" + (+x.off).toFixed(1)); });
     return out.join("\n") + "\n";
   }
@@ -1708,7 +1711,7 @@ body:has(#teDraw) .vpxrow { display: none; }
     var vt = $("vpTitle"); if (vt) vt.textContent = clipTitle(it);
     var pt = pTime(it.date, it.sec), now = it.game + ", " + hms(it.sec) + (pt ? " (" + pt + ")" : "") + " " + (it.disp || it.tag) + (ci >= 0 ? " (" + cams[ci].name + ")" : "");
     var cb = $("vpCam"); if (!cb) { cb = document.createElement("div"); cb.id = "vpCam"; cb.className = "seg camrow"; cb.style.marginTop = "10px"; $("vpNow").parentNode.appendChild(cb); }
-    cb.innerHTML = cams.length ? '<button data-cam="-1" aria-pressed="' + (ci < 0) + '">Main</button>' + cams.map(function (c, i) { return '<button data-cam="' + i + '" aria-pressed="' + (ci === i) + '">' + esc(c.name) + "</button>"; }).join("") : "";
+    cb.innerHTML = cams.length ? '<button data-cam="-1" aria-pressed="' + (ci < 0) + '">' + esc(mainName(it.date)) + '</button>' + cams.map(function (c, i) { return '<button data-cam="' + i + '" aria-pressed="' + (ci === i) + '">' + esc(c.name) + "</button>"; }).join("") : "";
     if (!id) { $("vpBox").innerHTML = ""; $("vpBox").style.display = "none"; $("vpNow").textContent = now + ". No video link for this game yet. Add it to videos.txt or in Coach’s Corner."; return; }
     $("vpBox").style.display = "";
     var st = Math.max(0, Math.floor((it.start != null ? it.start : it.sec) + off)), en = Math.max(st + 2, Math.ceil(clipEnd(it) + off));
@@ -2916,7 +2919,7 @@ body:has(#teDraw) .vpxrow { display: none; }
     h += '<div class="card" style="margin-top:12px"><div class="ytbox" id="stYt"></div><div class="shfstat"><span id="stTime" class="note" style="margin:0">Loading the video.</span><b id="stPer"></b></div>' +
       '<div class="seg" role="group" aria-label="Main video controls"><button id="stPlay">Play / Pause</button><button data-stj="-5">&larr; 5s</button><button data-stj="-1">&larr; 1s</button><button data-stj="1">1s &rarr;</button><button data-stj="5">5s &rarr;</button></div></div>';
     h += '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Periods</h3><div class="fld"><label for="stLen">Minutes in each period</label><input type="text" id="stLen" style="max-width:160px" placeholder="10,10,12"></div><div id="stPeriods"></div></div>';
-    h += '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Extra camera angles</h3><div id="stAngles"></div>' +
+    h += '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Extra camera angles</h3><div class="fld" style="margin-bottom:10px"><label for="stMName">Name of the main video</label><input type="text" id="stMName" maxlength="30" style="max-width:240px" placeholder="Main"><p class="note" style="margin:6px 0 0">No follow cam? Call the main video the one you chose, like Home end, then add the other end cam below as Away end.</p></div><div id="stAngles"></div>' +
       '<div class="filters" style="margin-top:8px"><div class="fld"><label for="stAName">Name</label><input type="text" id="stAName" maxlength="30" placeholder="Like Bench or Net"></div><div class="fld"><label for="stALink">YouTube link</label><input type="text" id="stALink" placeholder="https://youtube.com/..."></div></div><div class="seg"><button id="stAAdd">Add angle</button></div><p class="note" id="stANote" aria-live="polite"></p></div>';
     h += '<div class="card" id="stSyncBox" style="margin-top:12px" hidden><h3 style="margin-top:0" id="stSyncHead">Match the angle</h3><p class="note" style="margin-top:0">Pause the <b>main video above</b> on a clear moment, like a puck drop. Then find the same moment here and pause. Tap Match.</p><div class="ytbox" id="stYt2"></div><div class="shfstat"><span id="stTime2" class="note" style="margin:0"></span></div>' +
       '<div class="seg"><button id="stPlay2">Play / Pause</button><button data-stj2="-5">&larr; 5s</button><button data-stj2="-1">&larr; 1s</button><button data-stj2="1">1s &rarr;</button><button data-stj2="5">5s &rarr;</button></div><div class="seg" style="margin-top:8px"><button class="btn" id="stMatch" style="width:100%">Both show the same moment: Match</button></div></div>';
@@ -2956,6 +2959,8 @@ body:has(#teDraw) .vpxrow { display: none; }
         return '<div class="ev" style="flex-wrap:wrap;gap:6px;align-items:center"><b style="min-width:110px">' + esc(c.name) + '</b><span class="mut">' + (c.off === 0 ? "not matched yet" : (c.off > 0 ? "+" : "") + c.off.toFixed(1) + " s from main") + '</span><button data-asy="' + i + '">Match</button><button data-adel="' + i + '">Remove</button></div>';
       }).join("") : '<p class="note" style="margin:0">No extra angles yet. Add one with its YouTube link below.</p>';
     }
+    $("stMName").value = cur.m || "";
+    $("stMName").addEventListener("input", function () { cur.m = $("stMName").value.replace(/[|\r\n]+/g, " ").trim().slice(0, 30); keep(); });
     drawPeriods(); drawAngles();
     function status() {
       var t = now(), pt = pTime(date, t);
@@ -3457,7 +3462,7 @@ body:has(#teDraw) .vpxrow { display: none; }
       var b = $("rvCam"); if (!b) return;
       if (!cams.length || !cur || !mainSrc) { b.hidden = true; return; }
       b.hidden = false;
-      b.innerHTML = '<button type="button" data-rcam="-1" aria-pressed="' + (camI < 0) + '">Main</button>' + cams.map(function (c, i) {
+      b.innerHTML = '<button type="button" data-rcam="-1" aria-pressed="' + (camI < 0) + '">' + esc(mainName(date)) + '</button>' + cams.map(function (c, i) {
         return '<button type="button" data-rcam="' + i + '" aria-pressed="' + (camI === i) + '">' + esc(c.name) + "</button>"; }).join("");
     }
     function ready(c) { cur = c; window.__stepCur = c; enable(); var rs = $("rvStep"); if (rs) rs.hidden = false; $("clNote").textContent = "Video loaded. Tap a button when something happens."; drawTl(); drawCams(); drawPopBtn(); }
@@ -3484,12 +3489,12 @@ body:has(#teDraw) .vpxrow { display: none; }
       $("rvPop").textContent = pop ? "Bring the video back here" : "Pop video out to another screen";
     }
     function popSend(id, startAt, off, label) {
-      popPost({t: "load", id: id, start: startAt, off: off || 0, label: label, cams: ["Main"].concat(cams.map(function (c) { return c.name; })), camI: camI});
+      popPost({t: "load", id: id, start: startAt, off: off || 0, label: label, cams: [mainName(date)].concat(cams.map(function (c) { return c.name; })), camI: camI});
       popT.cur = startAt; popT.at = Date.now(); popT.playing = true;
       $("clVideo").innerHTML = '<div class="card empty"><p class="note">The video is playing in the pop-out window. Your buttons here still work.</p></div>';
       ready(popProxy); $("clNote").textContent = "Video is in the pop-out window (" + label + "). Your marks are still saved in main video time.";
     }
-    function popSource() { var t = cur ? cur.get() : 0; if (camI >= 0) popSend(ytId(cams[camI].url), t, cams[camI].off || 0, cams[camI].name); else popSend(ytId(mainSrc.url), t, 0, "Main"); }
+    function popSource() { var t = cur ? cur.get() : 0; if (camI >= 0) popSend(ytId(cams[camI].url), t, cams[camI].off || 0, cams[camI].name); else popSend(ytId(mainSrc.url), t, 0, mainName(date)); }
     function popOpen() {
       var w = window.open("popout.html", "khVideo", "popup=yes,width=1100,height=720");
       if (!w) { $("clNote").textContent = "Your browser blocked the pop-out. Allow pop-ups for this site and try again."; return; }
@@ -3551,7 +3556,7 @@ body:has(#teDraw) .vpxrow { display: none; }
           .then(function (r) { return r.json().catch(function () { return {ok: false}; }); })
           .then(function (j) { if (j.ok) { D.videos[date] = url; $("rvShare").textContent = "Video link saved for everyone."; } });
       }
-      if (pop && !pop.closed) { popSend(id, startAt || 0, 0, "Main"); return; }
+      if (pop && !pop.closed) { popSend(id, startAt || 0, 0, mainName(date)); return; }
       $("clVideo").innerHTML = '<div class="ytbox" id="ytp"></div>';
       withYT(function () {
         var pl = new window.YT.Player("ytp", {videoId: id, width: "100%", height: "100%", playerVars: {playsinline: 1, rel: 0, start: startAt > 0 ? Math.floor(startAt) : 0},
