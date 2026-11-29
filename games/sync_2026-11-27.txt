@@ -1,2 +1,10 @@
+P|1|523.5
+E|1|1441.1
+P|2|1502.3
+E|2|2252.9
+P|3|2307.1
+E|3|3290.1
 G|St. Lawrence Steel|H|20:00|Cardinal
 L|10,10,12
+X|2
+A|~Home Cam|https://youtu.be/main|0.0
