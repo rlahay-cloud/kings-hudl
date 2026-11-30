@@ -62,5 +62,15 @@
 0:43:29|Faceoff: OZ Win|13|,,3,f
 0:43:36|For: Shot on goal|13|0.865,0.436,3,f
 0:43:54|Faceoff: OZ Win|13|,,3,f
+0:46:41|For: Shot on goal|97|0.846,0.675,3,f
+0:47:09|Faceoff: OZ Loss|97|,,3,f
+0:47:49|For: Shot on goal|97|0.893,0.520,3,f
+0:47:49|For: Shot on goal|88|0.893,0.520,3,f
+0:48:14|Faceoff: OZ Loss|13|,,3,f
+0:48:51|Away Penalty||,,3,f,s2969,e3048
+0:49:30|Faceoff: OZ Win|13|,,3,f
+0:49:33|For: Shot on goal|93|0.796,0.686,3,f
+0:49:56|Against: Shot on goal|33|0.063,0.866,3,f
 0:50:41|For: Goal|4 i72 i13 i19 i38|0.916,0.546,3,f
+0:51:15|Faceoff: NZ Win|17|,,3,f
 0:52:53|For: Goal|97 a14 i14 i88 i10 i11|0.843,0.281,3,f
