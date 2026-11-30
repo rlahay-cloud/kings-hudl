@@ -36,5 +36,6 @@
 0:27:38|For: Shot on goal|38|0.902,0.601,2,f
 0:29:16|Faceoff: OZ Win|97|,,2,f
 0:30:29|Faceoff: OZ Loss|13|,,2,f
+0:31:55|Faceoff: OZ Win|17|,,2,f
 0:50:41|For: Goal|4 i72 i13 i19 i38|0.916,0.546,3,f
 0:52:53|For: Goal|97 a14 i14 i88 i10 i11|0.843,0.281,3,f
