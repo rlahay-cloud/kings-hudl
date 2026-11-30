@@ -27,7 +27,7 @@
 0:21:42|Against: Shot on goal||0.210,0.961,1,f
 0:22:03|Faceoff: DZ Loss|17|,,1,f
 0:22:45|For: Shot on goal|72|0.707,0.807,1,f
-0:22:57|Away Penalty||,,1,f,s1407
+0:22:57|Away Penalty||,,1,f,s1407,e1537
 0:23:29|Faceoff: OZ Win|97|,,1,f
 0:23:37|For: Shot on goal|14|0.866,0.042,1,f
 0:25:03|Faceoff: NZ Win|97|,,2,f
