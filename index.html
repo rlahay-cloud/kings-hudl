@@ -1531,7 +1531,7 @@ body:has(#teDraw) .vpxrow { display: none; }
     return '<div class="seg" role="group" aria-label="Step through the video" style="margin-top:8px"><button type="button" data-step="-1">&minus;1 sec</button><button type="button" data-step="-0.0334" aria-label="Back one frame">&#9664; Frame</button><button type="button" data-step="p">Play / Pause</button><button type="button" data-step="0.0334" aria-label="Forward one frame">Frame &#9654;</button><button type="button" data-step="1">+1 sec</button></div><p class="note" style="margin:4px 0 0">Frame steps pause the video first. Each frame is about 1/30 of a second.</p>';
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("button[data-step]"), c = window.__stepCur; if (!b || !c) return;
+    var b = e.target.closest && e.target.closest("button[data-step]"), c = window.__stepCur; if (b && b.closest("#vpBar")) c = vpCtl; if (!b || !c) return;
     var v = b.getAttribute("data-step"); try { if (v === "p") c.toggle(); else c.step(+v); } catch (x) {}
   });
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("button[data-replay]")) vpCtl.replay(); });
