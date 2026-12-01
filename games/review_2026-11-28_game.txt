@@ -24,14 +24,7 @@
 0:16:43|Faceoff: OZ Loss|17|,,2,f
 0:16:49|For: Shot on goal|10|0.752,0.682,2,f
 0:17:25|For: Shot on goal|72|0.904,0.469,2,f
-0:17:50|Faceoff: OZ Loss|97|,,2,f
-0:17:59|For: Shot on goal|97|0.862,0.340,2,f
-0:18:19|Faceoff: OZ Win|97|,,2,f
-0:18:38|Against: Shot on goal|2|0.059,0.443,2,f
-0:19:06|Faceoff: DZ Win|97|,,2,f
-0:19:21|Against: Shot on goal|2|0.060,0.469,2,f
-0:19:46|Faceoff: DZ Win|13|,,2,f
-0:20:40|Faceoff: DZ Win|13|,,2,f
+0:17:50|Faceoff: OZ Loss||,,2,f
 0:27:41|For: Goal|38 a72 i17 i11 i72 i19|0.930,0.443,2,f
 0:37:04|Against: Goal|2 i86 i72 i17 i18 i38|0.065,0.472,3,f
 0:43:28|Against: Goal|2 i17 i10 i11 i72 i38|0.129,0.366,3,f
