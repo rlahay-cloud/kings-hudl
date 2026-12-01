@@ -1,5 +1,25 @@
 0:00:26|Faceoff: NZ Win|13|,,1,f
+0:00:43|For: Shot on goal|86|0.679,0.947,1,f
+0:01:43|Faceoff: DZ Loss|17|,,1,f
+0:01:52|For: Shot on goal|38|0.884,0.458,1,f
+0:02:17|Faceoff: OZ Loss|17|,,1,f
+0:02:55|Against: Shot on goal|2|0.227,0.722,1,f
+0:03:18|Faceoff: DZ Win|97|,,1,f
+0:03:32|For: Shot on goal|97|0.852,0.752,1,f
 0:03:39|For: Goal|97 a4 a14 i97 i14 i19 i88 i4|0.880,0.472,1,f
+0:04:10|Faceoff: NZ Loss|97|,,1,f
+0:07:06|Against: Shot on goal|2|0.154,0.568,1,f
+0:08:25|Faceoff: DZ Win|97|,,1,f
+0:08:40|For: Shot on goal|14|0.909,0.502,1,f
+0:09:21|Faceoff: OZ Loss|13|,,1,f
+0:10:32|Faceoff: NZ Win|17|,,1,f
+0:10:51|For: Shot on goal|38|0.845,0.307,1,f
+0:11:10|Faceoff: OZ Win|17|,,1,f
+0:12:00|Against: Shot on goal|2|0.141,0.439,1,f
+0:12:20|Faceoff: DZ Win|97|,,1,f
+0:13:41|For: Shot on goal|97|0.934,0.472,1,f
+0:14:05|Faceoff: OZ Loss|97|,,1,f
+0:15:15|Faceoff: NZ Loss|13|,,2,f
 0:27:41|For: Goal|38 a72 i17 i11 i72 i19|0.930,0.443,2,f
 0:37:04|Against: Goal|2 i86 i72 i17 i18 i38|0.065,0.472,3,f
 0:43:28|Against: Goal|2 i17 i10 i11 i72 i38|0.129,0.366,3,f
