@@ -44,7 +44,6 @@
 0:26:45|Faceoff: OZ Loss|17|,,2,f
 0:27:41|For: Goal|38 a72 i17 i11 i72 i19|0.930,0.443,2,f
 0:28:16|Faceoff: NZ Loss|97|,,2,f
-0:28:36|For: Shot on goal|97|0.170,0.366,2,f
 0:29:00|Faceoff: OZ Loss|97|,,2,f
 0:29:09|For: Shot on goal|88|0.932,0.737,2,f
 0:29:19|Against: Shot on goal||0.229,0.781,2,f
