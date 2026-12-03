@@ -1,4 +1,13 @@
 0:09:16|Faceoff: NZ Loss|97|,,1,f
+0:11:31|Penalty|72|,,1,f,s742,e883
+0:12:24|Faceoff: DZ Win|17|,,1,f
+0:13:05|For: Shot on goal|86|0.352,0.803,1,f
+0:13:31|Against: Shot on goal|33|0.340,0.116,1,f
+0:13:52|Faceoff: DZ Win|97|,,1,f
+0:14:14|For: Shot on goal|97|0.929,0.667,1,f
+0:14:31|For: Shot on goal|10|0.827,0.748,1,f
+0:16:01|Away Penalty||,,1,f,s991
+0:16:33|Faceoff: OZ Loss|17|,,1,f
 0:17:29|For: Goal|88 a97 i18 i88|0.776,0.502,1,f
 0:17:58|Faceoff: NZ Win|97|,,1,f
 0:19:44|For: Goal|93 a13 a91 i4 i19|0.885,0.597,1,f
