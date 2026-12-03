@@ -8,4 +8,4 @@ G|Nepean Raiders|A|19:00|Bell Centennial
 L|10,10,12
 X|2
 A|Home Cam|https://youtu.be/HbDp6_bFmHs?si=H9o7VaLL52Ebv8Bk|101.7
-A|Away Cam|https://youtu.be/JdKqyeG9Yso?si=9zdniJXXitlPcdUO|0.0
+A|Away Cam|https://youtu.be/JdKqyeG9Yso?si=9zdniJXXitlPcdUO|185.7
