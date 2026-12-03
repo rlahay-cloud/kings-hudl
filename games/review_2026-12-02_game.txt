@@ -77,4 +77,3 @@
 0:48:23|For: Shot on goal|10|0.691,0.715,3,f
 0:48:46|For: Shot on goal|97|0.854,0.241,3,f
 0:50:30|Faceoff: DZ Win|13|,,3,f
-0:52:06|Faceoff: DZ Loss|17|,,3,f
