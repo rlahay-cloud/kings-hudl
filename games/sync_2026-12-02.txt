@@ -1,3 +1,11 @@
+P|1|555.2
+E|1|1378.3
+P|2|1436.0
+E|2|2279.7
+P|3|2339.4
+E|3|3345.8
 G|Nepean Raiders|A|19:00|Bell Centennial
 L|10,10,12
 X|2
+A|Home Cam|https://youtu.be/HbDp6_bFmHs?si=H9o7VaLL52Ebv8Bk|101.7
+A|Away Cam|https://youtu.be/JdKqyeG9Yso?si=9zdniJXXitlPcdUO|0.0
