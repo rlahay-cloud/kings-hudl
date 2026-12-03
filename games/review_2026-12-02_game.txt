@@ -77,3 +77,10 @@
 0:48:23|For: Shot on goal|10|0.691,0.715,3,f
 0:48:46|For: Shot on goal|97|0.854,0.241,3,f
 0:50:30|Faceoff: DZ Win|13|,,3,f
+0:52:06|Faceoff: OZ Loss|17|,,3,f
+0:53:15|Against: Shot on goal|33|0.146,0.281,3,f
+0:53:36|For: Shot on goal|38|0.699,0.535,3,f
+0:54:02|For: Shot on goal|10|0.838,0.744,3,f
+0:54:32|For: Shot on goal|14|0.873,0.458,3,f
+0:54:56|Faceoff: OZ Loss|13|,,3,f
+0:55:33|Faceoff: NZ Win|13|,,3,f
