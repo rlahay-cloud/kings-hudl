@@ -1,3 +1,10 @@
+P|1|829.1
+E|1|1596.0
+P|2|1663.1
+E|2|2556.3
+P|3|2633.3
+E|3|3674.2
 G|Eastern Ontario Cobras|H|12:30|Cardinal
 L|10,10,12
 X|33
+A|Home Cam|https://youtu.be/kmxT_emZ3rY?si=0tZGfgwOzdPBAbEC|-455.4
