@@ -8,3 +8,4 @@ G|Eastern Ontario Cobras|H|12:30|Cardinal
 L|10,10,12
 X|33
 A|Home Cam|https://youtu.be/kmxT_emZ3rY?si=0tZGfgwOzdPBAbEC|-455.4
+A|Away Cam|https://youtu.be/SmqFZdaw8C8?si=QM6i9StBSXugviyn|-310.5
